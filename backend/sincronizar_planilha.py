@@ -36,7 +36,7 @@ def sincronizar_leads_manuais() -> None:
             alterado = True
 
         if not registro["origem"].strip():
-            registro["origem"] = "PLANILHA"
+            registro["origem"] = "MANUAL"
             alterado = True
 
         if not registro["status"].strip():

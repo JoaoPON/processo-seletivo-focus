@@ -131,11 +131,13 @@ def rota_atualizar_lead(
 ):
     dados = lead.model_dump(exclude_unset=True)
     try:
-        sheets.atualizar_lead(lead_id, dados)
-        return {"mensagem": "Lead atualizado com sucesso!"}
+        ok = sheets.atualizar_lead(lead_id, dados)
     except Exception:
         logger.exception("Erro ao atualizar lead no Google Sheets")
         raise HTTPException(status_code=500, detail="Não foi possível atualizar o lead.")
+    if not ok:
+        raise HTTPException(status_code=404, detail="Lead não encontrado.")
+    return {"mensagem": "Lead atualizado com sucesso!"}
 
 
 @app.get("/api/interacoes")
@@ -183,11 +185,13 @@ def rota_atualizar_interacao(
 ):
     dados = interacao.model_dump(exclude_unset=True)
     try:
-        sheets.atualizar_interacao(interacao_id, dados)
-        return {"mensagem": "Interação atualizada com sucesso!"}
+        ok = sheets.atualizar_interacao(interacao_id, dados)    
     except Exception:
         logger.exception("Erro ao atualizar interação no Google Sheets")
         raise HTTPException(status_code=500, detail="Não foi possível atualizar a interação.")
+    if not ok:
+        raise HTTPException(status_code=404, detail="Interação não encontrada.")
+    return {"mensagem": "Interação atualizada com sucesso!"}
 
 
 if os.path.exists("frontend"):
